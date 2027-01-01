@@ -1,6 +1,6 @@
 ; @unit 0C1653E8-0C1654EC
 ; ASM: this file is assembly in the source too: sdk/shinobi/gdc_lib.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 ; the boot ROM's GD-ROM drive calls. shinobi.h declares all but three, whose
 ; prototypes stand above their code. each call puts its number within its
 ; group in R7, and its group in R6: GDC_GROUP for the gdGdc calls and

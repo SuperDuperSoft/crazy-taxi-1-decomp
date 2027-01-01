@@ -1,6 +1,6 @@
 /* @unit 0C16C248-0C16C280 +r13 +jsrsizeflags +abs=_syG2DmaProtect=0C17647C +inc=sdk_jsr/sdk/sofdec +inc=sdk_jsr/sdk/shinobi +inc=sdk_jsr/sdk +inc=sdk_jsr/sdk/include */
 /* From reshaped's Sonic Adventure, sdk/shinobi/sy_g2_dma_set_protect.c (https://github.com/reshaped/sonic-adventure, commit 376b25d),
-   used with permission. The variable is named by address. */
+   used with credit. The variable is named by address. */
 #include <sg_syg2.h>
 #include <sg_xpt.h>
 

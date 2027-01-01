@@ -1,6 +1,6 @@
 ; @unit 0C16BB80-0C16BF64
 ; ASM: this file is assembly in the source too: sdk/shinobi/syIntIsr.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission. Crazy Taxi 1 has a
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit. Crazy Taxi 1 has a
 ; version that rounds to zero: FPSCR is H'40001 in it, and H'40000 in Jet Set Radio.
 ; the CPU's exception and interrupt entry. syIntInit copies the stubs here to
 ; VBR, and each stub jumps to a master. the master calls the handler USER_VECT

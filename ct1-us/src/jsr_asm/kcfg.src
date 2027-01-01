@@ -1,6 +1,6 @@
 ; @unit 0C165554-0C165590
 ; ASM: this file is assembly in the source too: sdk/shinobi/kcfg.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 ; the boot ROM's console services. each entry puts its service's number in R7,
 ; and jumps to the boot ROM's entry for these services. a jump leaves PR
 ; alone, so the service returns straight to the caller. R4 and R5 carry the

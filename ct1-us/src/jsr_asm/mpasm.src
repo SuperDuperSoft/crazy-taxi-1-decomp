@@ -1,6 +1,6 @@
 ; @unit 0C170564-0C170578
 ; ASM: this file is assembly in the source too: sdk/shinobi/mpasm.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 ; the Maple bus driver's byte swap, which mpdrv.c runs over a response under
 ; MPDRV_SWAP_COMMAND
 

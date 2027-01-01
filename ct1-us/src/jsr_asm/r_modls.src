@@ -1,6 +1,6 @@
 ; @unit 0C080830-0C0808F8
 ; ASM: this file is assembly in the source too: sdk/runtime/r_modls.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 __errno: .EQU    H'0C2B5040
         .EXPORT     __modls
 

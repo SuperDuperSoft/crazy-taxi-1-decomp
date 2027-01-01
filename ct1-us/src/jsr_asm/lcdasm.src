@@ -1,6 +1,6 @@
 ; @unit 0C160ACC-0C160B7C
 ; ASM: this file is assembly in the source too: sdk/shinobi/lcdasm.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 ; the VMU LCD's image packers. src holds ROWS rows of BYTE_PIXELS * ROW_BYTES
 ; pixels, a byte each. each routine packs them into the LCD_SIZE bytes at dst,
 ; a bit each. dst's pixels run from its first byte on, and in each byte from

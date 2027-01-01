@@ -1,6 +1,6 @@
 ; @unit 0C086B70-0C086BD8
 ; ASM: this file is assembly in the source too: sdk/runtime/r_q_scpy.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 ; copy the string at R1 to R0, and return R0. the two are word aligned and
 ; don't overlap. the copy reads whole words, through the one that holds the
 ; terminator. it changes R1 and T, and no other register

@@ -1,6 +1,6 @@
 ; @unit 0C087E9C-0C087F44
 ; ASM: this file is assembly in the source too: sdk/runtime/r_strcmp.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
         .EXPORT     __slow_strcmp1
         .EXPORT     __quick_strcmp1
 

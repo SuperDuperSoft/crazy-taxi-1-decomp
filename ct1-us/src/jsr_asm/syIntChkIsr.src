@@ -1,6 +1,6 @@
 ; @unit 0C16BA88-0C16BB80
 ; ASM: this file is assembly in the source too: sdk/shinobi/syIntChkIsr.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 ; void syIntBrkRteRte(void)
 ; the handler syIntInit gives every code from H'40 to H'800. it extends the
 ; master's frame with DBR, SGR and bank 0's R0 to R7. syIntChkDump gets the

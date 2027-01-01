@@ -1,6 +1,6 @@
 ; @unit 0C080684-0C0806BA
 ; ASM: this file is assembly in the source too: sdk/runtime/__bfslu.src by reshaped
-; (https://github.com/reshaped/sonic-adventure-2, commit b57ac30), used with permission.
+; (https://github.com/reshaped/sonic-adventure-2, commit b57ac30), used with credit.
         .EXPORT     __bfslu
 
 REGISTER_BITS:  .EQU    32

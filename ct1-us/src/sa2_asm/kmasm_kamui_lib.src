@@ -1,6 +1,6 @@
 ; @unit 0C156634-0C156696
 ; ASM: this file is assembly in the source too: sdk/ninja/kmasm_kamui_lib.src by reshaped
-; (https://github.com/reshaped/sonic-adventure-2, commit b57ac30), used with permission.
+; (https://github.com/reshaped/sonic-adventure-2, commit b57ac30), used with credit.
 ; Kamui's callback runner preserves FPSCR and the caller's floating-point registers.
 
         .EXPORT     _kmiExCallBackFunc

@@ -1,6 +1,6 @@
 ; @unit 0C16E5A0-0C16E5F0
 ; ASM: this file is assembly in the source too: sdk/shinobi/sybtfl.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission.
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit.
 ; the boot ROM's flash memory services. each entry puts its service's number
 ; in R7 and jumps through the vector at FLASH_VECTOR. R4 to R6 reach the
 ; service as the caller left them, and the service returns to the caller

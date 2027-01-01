@@ -1,6 +1,6 @@
 ; @unit 0C020000-0C020030
 ; ASM: this file is assembly in the source too: sdk/shinobi/strt1.src by reshaped
-; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission. Cut to the code; the
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with credit. Cut to the code; the
 ; records behind it are declared in data.tsv.
 ; the program's entry. it invalidates the instruction cache and jumps to the SDK's start (strt2). CCR is
 ; written back with only the bits of valid, the ones the SH-4 defines, and with invalidate, its ICI bit.
