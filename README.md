@@ -91,6 +91,8 @@ Want to change something? Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 This builds on the work of many others. Much of the library code was solved by reshaped's
 [Sonic Adventure](https://github.com/reshaped/sonic-adventure), [Sonic Adventure 2](https://github.com/reshaped/sonic-adventure-2) and
-[Jet Set Radio](https://github.com/reshaped/jet-set-radio) decomps and is used here with credit. Thanks to everyone in [CREDITS.md](CREDITS.md).
+[Jet Set Radio](https://github.com/reshaped/jet-set-radio) decomps and is used here with credit. The build tools and many first drafts come from
+[consolesplayingconsoles](https://github.com/consolesplayingconsoles/crazy-taxi-decomp), who asks for **credit, never profit**: don't make money from their work.
+Thanks to everyone in [CREDITS.md](CREDITS.md).
 
 The parts we made are under the MIT license; [LICENSE](LICENSE) says which. The files in `src/gibletto/` are under the GNU AGPL-3.0. Crazy Taxi belongs to Sega.

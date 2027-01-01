@@ -1,4 +1,5 @@
-/* Shinobi library, SG_SYBT (boot): our own C, written from the disassembly. */
+/* Shinobi library, SG_SYBT (boot): C by consolesplayingconsoles, written from the disassembly.
+   From https://github.com/consolesplayingconsoles/crazy-taxi-decomp; see CREDITS.md. */
 
 extern unsigned char syBtFlagA;
 extern unsigned char syBtFlagB;

@@ -1,4 +1,5 @@
-/* Shinobi library, SG_SYRTC (the real-time clock): our own C, written from the disassembly. */
+/* Shinobi library, SG_SYRTC (the real-time clock): C by consolesplayingconsoles, written from the disassembly.
+   From https://github.com/consolesplayingconsoles/crazy-taxi-decomp; see CREDITS.md. */
 
 typedef struct {
     short year;
