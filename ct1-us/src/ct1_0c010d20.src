@@ -1,0 +1,289 @@
+; @unit 0C010D20-0C010F3C
+; ASM: copied from our own listing of the game (tools/check/asmunit.py), with our own
+; labels. The two code templates that bootInstallVectors copies, the exception and interrupt
+; entries and the way back. No outside source is known. Seen in the code itself: RTE, STC and
+; LDC of the other register bank, SPC and SSR, and FRCHG; entries that run into each other and
+; share their ends; a context built on R0 in place of the stack; constants that are filled in
+; while the game runs, right behind the code; one pool for all of it. FSRRA and FSCA are
+; .DATA.W: Sega's assembler does not know them. After FSCHG, FMOV.S moves a register pair.
+          .SECTION  P,CODE,ALIGN=4
+          .EXPORT   _bootReturnTemplate
+          .EXPORT   _bootVectorTemplate
+          .EXPORT   _bootExceptionEntry
+          .EXPORT   _bootInterruptEntry
+          .EXPORT   _bootRestoreEntry
+          .IMPORT   _bootSelectDevice
+
+_bootReturnTemplate:
+          MOV.L     L_0C010D2C,R0
+          MOV.L     @R0+,R2
+          MOV.L     @R0+,R1
+          MOV.L     @R0,R0
+          RTE
+          MOV       R0,R0
+L_0C010D2C:
+          .DATA.L   H'00000C30
+          .DATAB.B  16,0
+
+_bootVectorTemplate:
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          MOV.L     R0,@-R15
+          MOV.L     L_0C010D54,R0
+          JMP       @R0
+          MOV.L     R1,@-R15
+L_0C010D54:
+          .DATA.L   H'00000000
+          .DATAB.B  8,0
+
+_bootExceptionEntry:
+          MOV.L     L_0C010F10,R0
+          BRA       L_0C010D6C
+          MOV.L     @R0,R1
+
+_bootInterruptEntry:
+          MOV.L     L_0C010F14,R0
+          BRA       L_0C010D6C
+          MOV.L     @R0,R1
+L_0C010D6C:
+          MOV.L     L_0C010F18,R0
+          MOV.L     R1,@R0
+          MOV.L     L_0C010F1C,R1
+          MOV.L     @R1,R0
+          ADD       #60,R0
+          MOV.L     R14,@-R0
+          MOV.L     R13,@-R0
+          MOV.L     R12,@-R0
+          MOV.L     R11,@-R0
+          MOV.L     R10,@-R0
+          MOV.L     R9,@-R0
+          MOV.L     R8,@-R0
+          MOV.L     R7,@-R0
+          MOV.L     R6,@-R0
+          MOV.L     R5,@-R0
+          MOV.L     R4,@-R0
+          MOV.L     R3,@-R0
+          MOV.L     R2,@-R0
+          MOV.L     @R15+,R1
+          MOV.L     R1,@-R0
+          MOV.L     @R15+,R1
+          MOV.L     R1,@-R0
+          ADD       #60,R0
+          MOV.L     R15,@R0
+          ADD       #64,R0
+          STC.L     SPC,@-R0
+          STC.L     SSR,@-R0
+          STC.L     VBR,@-R0
+          STC.L     GBR,@-R0
+          STS.L     PR,@-R0
+          STS.L     MACL,@-R0
+          STS.L     MACH,@-R0
+          ADD       #104,R0
+          STS.L     FPSCR,@-R0
+          STS.L     FPUL,@-R0
+          MOV.L     L_0C010F20,R1
+          STS       FPSCR,R2
+          OR        R1,R2
+          LDS       R2,FPSCR
+          ADD       #72,R0
+          FMOV.S    FR14,@-R0
+          FMOV.S    FR12,@-R0
+          FMOV.S    FR10,@-R0
+          FMOV.S    FR8,@-R0
+          FMOV.S    FR6,@-R0
+          FMOV.S    FR4,@-R0
+          FMOV.S    FR2,@-R0
+          FMOV.S    FR0,@-R0
+          ADD       #-8,R0
+          FRCHG
+          FMOV.S    FR14,@-R0
+          FMOV.S    FR12,@-R0
+          FMOV.S    FR10,@-R0
+          FMOV.S    FR8,@-R0
+          FMOV.S    FR6,@-R0
+          FMOV.S    FR4,@-R0
+          FMOV.S    FR2,@-R0
+          FMOV.S    FR0,@-R0
+          ADD       #-32,R0
+          STC.L     R7_BANK,@-R0
+          STC.L     R6_BANK,@-R0
+          STC.L     R5_BANK,@-R0
+          STC.L     R4_BANK,@-R0
+          STC.L     R3_BANK,@-R0
+          STC.L     R2_BANK,@-R0
+          STC.L     R1_BANK,@-R0
+          STC.L     R0_BANK,@-R0
+          MOV.L     L_0C010F24,R0
+          MOV.L     @R0,R15
+          MOV.L     L_0C010F28,R0
+          JSR       @R0
+          NOP
+          CMP/EQ    #0,R0
+          BT        L_0C010E74
+          MOV.L     L_0C010F2C,R0
+          JSR       @R0
+          NOP
+          MOV.L     L_0C010F30,R0
+          ADD       #4,R0
+          MOV.L     @R0+,R1
+          MOV.L     @R0+,R2
+          MOV.L     @R0+,R3
+          MOV.L     @R0+,R4
+          MOV.L     @R0+,R5
+          MOV.L     @R0+,R6
+          MOV.L     @R0+,R7
+          MOV.L     @R0+,R8
+          MOV.L     @R0+,R9
+          MOV.L     @R0+,R10
+          MOV.L     @R0+,R11
+          MOV.L     @R0+,R12
+          MOV.L     @R0+,R13
+          MOV.L     @R0+,R14
+          ADD       #4,R0
+          LDS.L     @R0+,MACH
+          LDS.L     @R0+,MACL
+          LDS.L     @R0+,PR
+          LDC.L     @R0+,GBR
+          LDC.L     @R0+,VBR
+          LDC.L     @R0+,SR
+          ADD       #8,R0
+          MOV.L     L_0C010F30,R0
+          RTS
+          MOV.L     @R0,R0
+
+_bootRestoreEntry:
+          MOV.L     R0,@-R15
+          MOV.L     L_0C010F30,R0
+          ADD       #88,R0
+          STC.L     SR,@-R0
+          STC.L     VBR,@-R0
+          STC.L     GBR,@-R0
+          STS.L     PR,@-R0
+          STS.L     MACL,@-R0
+          STS.L     MACH,@-R0
+          ADD       #-4,R0
+          MOV.L     R14,@-R0
+          MOV.L     R13,@-R0
+          MOV.L     R12,@-R0
+          MOV.L     R11,@-R0
+          MOV.L     R10,@-R0
+          MOV.L     R9,@-R0
+          MOV.L     R8,@-R0
+          MOV.L     R7,@-R0
+          MOV.L     R6,@-R0
+          MOV.L     R5,@-R0
+          MOV.L     R4,@-R0
+          MOV.L     R3,@-R0
+          MOV.L     R2,@-R0
+          MOV.L     R1,@-R0
+          MOV.L     @R15+,R1
+          MOV.L     R1,@-R0
+          MOV.L     L_0C010F24,R0
+          MOV.L     R15,@R0
+L_0C010E74:
+          MOV.L     L_0C010F34,R0
+          MOV.L     L_0C010F38,R1
+          MOV.L     @R1,R1
+          SHLL8     R1
+          SHLL      R1
+          ADD       R1,R0
+          MOV.L     L_0C010F1C,R1
+          MOV.L     R0,@R1
+          ADD       #64,R0
+          LDC.L     @R0+,R0_BANK
+          LDC.L     @R0+,R1_BANK
+          LDC.L     @R0+,R2_BANK
+          LDC.L     @R0+,R3_BANK
+          LDC.L     @R0+,R4_BANK
+          LDC.L     @R0+,R5_BANK
+          LDC.L     @R0+,R6_BANK
+          LDC.L     @R0+,R7_BANK
+          ADD       #32,R0
+          FMOV.S    @R0+,FR0
+          FMOV.S    @R0+,FR2
+          FMOV.S    @R0+,FR4
+          FMOV.S    @R0+,FR6
+          FMOV.S    @R0+,FR8
+          FMOV.S    @R0+,FR10
+          FMOV.S    @R0+,FR12
+          FMOV.S    @R0+,FR14
+          ADD       #8,R0
+          FRCHG
+          FMOV.S    @R0+,FR0
+          FMOV.S    @R0+,FR2
+          FMOV.S    @R0+,FR4
+          FMOV.S    @R0+,FR6
+          FMOV.S    @R0+,FR8
+          FMOV.S    @R0+,FR10
+          FMOV.S    @R0+,FR12
+          FMOV.S    @R0+,FR14
+          ADD       #-72,R0
+          LDS.L     @R0+,FPUL
+          LDS.L     @R0+,FPSCR
+          ADD       #-104,R0
+          LDS.L     @R0+,MACH
+          LDS.L     @R0+,MACL
+          LDS.L     @R0+,PR
+          LDC.L     @R0+,GBR
+          LDC.L     @R0+,VBR
+          LDC.L     @R0+,SSR
+          LDC.L     @R0+,SPC
+          ADD       #-112,R0
+          MOV.L     @R0+,R3
+          MOV.L     @R0+,R4
+          MOV.L     @R0+,R5
+          MOV.L     @R0+,R6
+          MOV.L     @R0+,R7
+          MOV.L     @R0+,R8
+          MOV.L     @R0+,R9
+          MOV.L     @R0+,R10
+          MOV.L     @R0+,R11
+          MOV.L     @R0+,R12
+          MOV.L     @R0+,R13
+          MOV.L     @R0+,R14
+          MOV.L     @R0+,R15
+          ADD       #-64,R0
+          MOV.L     L_0C010F08,R1
+          MOV.L     @R0+,R2
+          MOV.L     R2,@-R1
+          MOV.L     @R0+,R2
+          MOV.L     R2,@-R1
+          MOV.L     @R0+,R2
+          MOV.L     L_0C010F04,R0
+          JMP       @R0
+          MOV.L     R2,@-R1
+          NOP
+L_0C010F04:
+          .DATA.L   H'00000000
+L_0C010F08:
+          .DATA.L   H'00000000
+          BRA       _bootSelectDevice
+          NOP
+L_0C010F10:
+          .DATA.L   H'FF000024
+L_0C010F14:
+          .DATA.L   H'FF000028
+L_0C010F18:
+          .DATA.L   H'8C00FA18
+L_0C010F1C:
+          .DATA.L   H'8C00FA1C
+L_0C010F20:
+          .DATA.L   H'00300000
+L_0C010F24:
+          .DATA.L   H'AC00F59C
+L_0C010F28:
+          .DATA.L   H'8C004058
+L_0C010F2C:
+          .DATA.L   H'AC004268
+L_0C010F30:
+          .DATA.L   H'AC00F560
+L_0C010F34:
+          .DATA.L   H'8C00E000
+L_0C010F38:
+          .DATA.L   H'AC00F528
+
+          .END

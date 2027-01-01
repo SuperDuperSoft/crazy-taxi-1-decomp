@@ -1,0 +1,13 @@
+; @unit 0C15662E-0C156634
+; ASM: copied from our own listing of the game (tools/check/asmunit.py), with our own labels.
+; Kamui cache writeback instruction (OCBWB)
+; FSRRA and FSCA are .DATA.W: Sega's assembler does not know them. After FSCHG, FMOV.S moves a register pair.
+          .SECTION  P,CODE,ALIGN=2
+          .EXPORT   _kmiPurgeCache
+
+_kmiPurgeCache:
+          OCBWB     @R4
+          RTS
+          NOP
+
+          .END

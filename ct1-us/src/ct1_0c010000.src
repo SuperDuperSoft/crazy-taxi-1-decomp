@@ -1,0 +1,36 @@
+; @unit 0C010000-0C010028
+; ASM: copied from our own listing of the game (tools/check/asmunit.py), with our own
+; labels. The disc entry: copies the boot code and jumps to it. No outside source is known.
+; Seen in the code itself: a BRA with a NOP stands behind the last jump, where nothing reaches
+; it; the jump has an empty slot; it starts at R0. C built with SHC 5.0r28 counts in R4 to R6,
+; fills the slot or makes a frame, and sets FPSCR before the call. Inline assembly in C leaves
+; an RTS behind the pool, which is not here. FSRRA and FSCA are .DATA.W: Sega's assembler does
+; not know them. After FSCHG, FMOV.S moves a register pair.
+          .SECTION  P,CODE,ALIGN=4
+          .EXPORT   _bootCopyAndJump
+
+_bootCopyAndJump:
+          MOV.L     L_0C01001C,R0
+          MOV.L     L_0C010020,R1
+          MOV.L     L_0C010024,R2
+L_0C010006:
+          MOV.L     @R0,R3
+          MOV.L     R3,@R2
+          ADD       #4,R0
+          ADD       #4,R2
+          CMP/EQ    R0,R1
+          BF        L_0C010006
+          MOV.L     L_0C010024,R0
+          JMP       @R0
+          NOP
+          BRA       L_0C010028
+          NOP
+L_0C01001C:
+          .DATA.L   H'AC010100
+L_0C010020:
+          .DATA.L   H'AC014000
+L_0C010024:
+          .DATA.L   H'AC004000
+L_0C010028:
+
+          .END

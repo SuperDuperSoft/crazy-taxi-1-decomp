@@ -1,0 +1,37 @@
+; @unit 0C020000-0C020030
+; ASM: this file is assembly in the source too: sdk/shinobi/strt1.src by reshaped
+; (https://github.com/reshaped/jet-set-radio, commit fed6789), used with permission. Cut to the code; the
+; records behind it are declared in data.tsv.
+; the program's entry. it invalidates the instruction cache and jumps to the SDK's start (strt2). CCR is
+; written back with only the bits of valid, the ones the SH-4 defines, and with invalidate, its ICI bit.
+; the linker fills the gap behind invalidate with EEEE
+
+        .EXPORT _START_SYS
+        .IMPORT __INIT
+        .SECTION P,CODE,ALIGN=4
+_START_SYS:
+        .AREPEAT 6
+        NOP
+        .AENDR
+        MOV.L   ccr,R0
+        MOV.L   @R0,R1
+        MOV.L   valid,R2
+        AND     R2,R1
+        MOV.W   invalidate,R2
+        OR      R2,R1
+        MOV.L   R1,@R0
+        MOV.L   init,R0
+        JMP     @R0
+        NOP
+
+invalidate:
+        .DATA.W H'0800
+        .DATA.W H'EEEE
+ccr:
+        .DATA.L H'FF00001C
+valid:
+        .DATA.L H'89AF
+init:
+        .DATA.L __INIT
+
+        .END

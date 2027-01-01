@@ -1,0 +1,5 @@
+# Kodachi commits that build.sh accepts (https://github.com/reshaped/kodachi).
+# The first is the one to install. Add a commit only after tools/kodachi/parity.py passes for it.
+bd2c27997754a80335db717831a4343ae24aebc5
+# Stops on strings over 512 bytes in the 5.1 releases, so such a unit falls back to the SDK.
+2c0bc027613343cda3d0c75290dd09c964edfab0

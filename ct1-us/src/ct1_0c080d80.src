@@ -1,0 +1,98 @@
+; @unit 0C080D80-0C080E10
+; ASM: copied from our own listing of the game (tools/check/asmunit.py), with our own labels.
+; Three routines of one file: a copy through the store queues, a cache prefetch, and a copy of 8 bytes at a time.
+; Assembly in the original, seen in four ways: FSCHG and register-pair moves, which SHC never writes with -fpu=single;
+; the first routine branches into the middle of memcpy8 (L_0C080DD6) and hands it R0 and the T bit;
+; it shares the code behind that label; its constants stand behind the third routine, which uses none of them.
+; No outside source is known. FUN_0c080d80 is the listing's name: nothing in the game calls it.
+; After FSCHG, FMOV.S moves a register pair.
+          .SECTION  P,CODE,ALIGN=4
+          .EXPORT   _FUN_0c080d80
+          .EXPORT   _prefetch
+          .EXPORT   _memcpy8
+
+_FUN_0c080d80:
+          TST       R6,R6
+          MOV       R4,R0
+          OR        R5,R0
+          OR        R6,R0
+          TST       #31,R0
+          BF        L_0C080DD6
+          FSCHG
+          MOV       R4,R0
+          SHLR16    R0
+          SHLR8     R0
+          MOV.L     L_0C080E0C,R1
+          MOV.L     R0,@R1
+          MOV.L     R0,@(4,R1)
+          MOV.L     L_0C080E08,R1
+          AND       R1,R4
+          MOV.L     L_0C080E04,R1
+          OR        R1,R4
+          SHLR2     R6
+          SHLR2     R6
+          SHLR      R6
+L_0C080DA8:
+          FMOV.S    @R5+,FR0
+          FMOV.S    @R5+,FR2
+          FMOV.S    @R5+,FR4
+          FMOV.S    @R5+,FR6
+          DT        R6
+          FMOV.S    FR0,@R4
+          ADD       #8,R4
+          FMOV.S    FR2,@R4
+          ADD       #8,R4
+          FMOV.S    FR4,@R4
+          ADD       #8,R4
+          FMOV.S    FR6,@R4
+          PREF      @R4
+          BF/S      L_0C080DA8
+          ADD       #8,R4
+          RTS
+          FSCHG
+
+_prefetch:
+          RTS
+          PREF      @R4
+
+_memcpy8:
+          TST       R6,R6
+          MOV       R4,R0
+          OR        R5,R0
+          OR        R6,R0
+L_0C080DD6:
+          BT        L_0C080DF0
+          TST       #7,R0
+          BF        L_0C080DF4
+          FSCHG
+          SHLR2     R6
+          SHLR      R6
+L_0C080DE2:
+          FMOV.S    @R5+,FR0
+          DT        R6
+          FMOV.S    FR0,@R4
+          BF/S      L_0C080DE2
+          ADD       #8,R4
+          RTS
+          FSCHG
+L_0C080DF0:
+          RTS
+          NOP
+L_0C080DF4:
+          SHLR2     R6
+L_0C080DF6:
+          MOV.L     @R5+,R0
+          DT        R6
+          MOV.L     R0,@R4
+          BF/S      L_0C080DF6
+          ADD       #4,R4
+          RTS
+          NOP
+L_0C080E04:
+          .DATA.L   H'E0000000
+L_0C080E08:
+          .DATA.L   H'E3FFFFFF
+L_0C080E0C:
+          .DATA.L   H'FF000038
+
+          .END

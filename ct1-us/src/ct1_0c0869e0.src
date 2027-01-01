@@ -1,0 +1,186 @@
+; @unit 0C0869E0-0C086B20
+; ASM: copied from our own listing of the game (tools/check/asmunit.py), with our own labels.
+; Ninja SH-4 triangle bump submit assembly
+; FSRRA and FSCA are .DATA.W: Sega's assembler does not know them. After FSCHG, FMOV.S moves a register pair.
+          .SECTION  P,CODE,ALIGN=4
+          .EXPORT   _displayTriangle_nc_bump
+          .IMPORT   _nl_objasm_clip_send_vtx_bump
+          .IMPORT   _nl_objasm_save_vtx_bump
+          .IMPORT   _nl_objasm_send_saved_vtx_bump
+          .IMPORT   _nl_objasm_send_vtx_bump
+          .IMPORT   _nl_objasm_transform_tri_bump
+          .IMPORT   _nl_objasm_transform_vtx_bump
+
+_displayTriangle_nc_bump:
+          MOV.L     R10,@-R15
+          MOV.L     R11,@-R15
+          STS.L     PR,@-R15
+          MOV.L     @R4+,R3
+L_0C0869E8:
+          BSR       _nl_objasm_transform_tri_bump
+          MOV       #0,R9
+          MOV       R9,R0
+          CMP/EQ    #0,R0
+          BT        L_0C086A44
+          CMP/EQ    #7,R0
+          BT        L_0C086A62
+          BSR       _nl_objasm_transform_vtx_bump
+          MOV       #0,R11
+          BSR       _nl_objasm_save_vtx_bump
+          NOP
+          BSR       _nl_objasm_transform_vtx_bump
+          MOV       #1,R11
+          BSR       _nl_objasm_save_vtx_bump
+          NOP
+          BSR       _nl_objasm_transform_vtx_bump
+          MOV       #2,R11
+          BSR       _nl_objasm_save_vtx_bump
+          NOP
+          SHLL2     R9
+          BRAF      R9
+          NOP
+          NOP
+          NOP
+          BRA       L_0C086A68
+          NOP
+          BRA       L_0C086A86
+          NOP
+          BRA       L_0C086AA6
+          NOP
+          BRA       L_0C086AC0
+          NOP
+          BRA       L_0C086AE0
+          NOP
+          BRA       L_0C086AFA
+          NOP
+          NOP
+          NOP
+L_0C086A34:
+          DT        R3
+          BF        L_0C0869E8
+          MOV       #1,R0
+          LDS.L     @R15+,PR
+          OR        R0,R12
+          MOV.L     @R15+,R11
+          RTS
+          MOV.L     @R15+,R10
+L_0C086A44:
+          MOV       R3,R9
+          BSR       _nl_objasm_transform_vtx_bump
+          MOV       #3,R3
+          BSR       _nl_objasm_send_vtx_bump
+          NOP
+          BSR       _nl_objasm_transform_vtx_bump
+          NOP
+          BSR       _nl_objasm_send_vtx_bump
+          NOP
+          BSR       _nl_objasm_transform_vtx_bump
+          NOP
+          BSR       _nl_objasm_send_vtx_bump
+          NOP
+          BRA       L_0C086A34
+          MOV       R9,R3
+L_0C086A62:
+          ADD       #56,R4
+          BRA       L_0C086A34
+          ADD       #112,R4
+L_0C086A68:
+          CLRT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #0,R0
+          CLRT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #1,R0
+          CLRT
+          MOV       #2,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          SETT
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #1,R0
+          BRA       L_0C086A34
+          NOP
+L_0C086A86:
+          CLRT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #0,R0
+          CLRT
+          MOV       #1,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          CLRT
+          MOV       #2,R11
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #2,R0
+          SETT
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #1,R0
+          BRA       L_0C086A34
+          NOP
+L_0C086AA6:
+          CLRT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #0,R0
+          CLRT
+          MOV       #1,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          SETT
+          MOV       #2,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          BRA       L_0C086A34
+          NOP
+L_0C086AC0:
+          CLRT
+          MOV       #1,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          CLRT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #1,R0
+          CLRT
+          MOV       #2,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          SETT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #2,R0
+          BRA       L_0C086A34
+          NOP
+L_0C086AE0:
+          CLRT
+          MOV       #1,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          CLRT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #1,R0
+          SETT
+          MOV       #2,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #1,R0
+          BRA       L_0C086A34
+          NOP
+L_0C086AFA:
+          CLRT
+          MOV       #2,R11
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #0,R0
+          CLRT
+          BSR       _nl_objasm_clip_send_vtx_bump
+          MOV       #1,R0
+          SETT
+          BSR       _nl_objasm_send_saved_vtx_bump
+          MOV       #2,R0
+          BRA       L_0C086A34
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+          NOP
+
+          .END

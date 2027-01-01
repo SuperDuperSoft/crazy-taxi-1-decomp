@@ -1,0 +1,14 @@
+# Game data and compilers never go in git.
+*.BIN
+*.bin
+*.gdi
+*.raw
+*.iso
+*.cdi
+*.afs
+*.AFS
+*.elf
+*.exe
+.env
+build/
+__pycache__/
