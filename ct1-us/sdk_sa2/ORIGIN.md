@@ -4,7 +4,7 @@ Credit: these files come from **reshaped**'s matching decompilation of *Sonic Ad
 https://github.com/reshaped/sonic-adventure-2, commit `362c7d72ab66d6d55f1aaaccb3a95a735e68fd48`.
 All credit for this C goes to reshaped and the SA2 decomp's contributors.
 
-Permission: the owner of this project says they have permission to use these files as long as they are credited. SA2's README
+License: SA2's README
 puts only its tools, engine and make/link scripts under MIT and grants no license for the rest, so ask reshaped before you reuse
 them somewhere else.
 

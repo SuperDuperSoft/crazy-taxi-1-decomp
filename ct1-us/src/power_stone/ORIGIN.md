@@ -2,7 +2,7 @@
 
 The C in this folder comes from [FrescoFlacko/power-stone](https://github.com/FrescoFlacko/power-stone/tree/cdc9f53). **All credit for it goes to FrescoFlacko and to
 Subarasheese, whose [original Power Stone decomp](https://github.com/Subarasheese/powerstone-decomp) it builds on.**
-That code has no open license. The owner of this repo has permission to copy it as long as credit is given; ask the author before you copy it elsewhere.
+That code has no open license: ask its authors before you copy it elsewhere.
 
 What we changed: only the functions whose bytes are the same in Crazy Taxi are kept, the others are declared, and names we already had were put in.
 Files with an `ASM:` line at the top hold inline assembly (matrix and FPU bank instructions) from the source linked below, except `nl_model_visible_0c0791d0.c` (see there). We believe Sega's code was assembly there, because of how it uses the registers and banks.
